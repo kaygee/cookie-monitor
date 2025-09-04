@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Size Monitor</title>
+  <style>
+    body {
+      width: 450px;
+      min-height: 300px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .header .emoji {
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .status {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .status-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-label {
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .status-value {
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .recent-changes {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .recent-changes h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .change-item {
+      font-size: 12px;
+      margin-bottom: 6px;
+      opacity: 0.8;
+      line-height: 1.4;
+    }
+
+    .change-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .no-changes {
+      font-style: italic;
+      opacity: 0.6;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="emoji">🍪</span>
+    <h1>Cookie Size Monitor</h1>
+  </div>
+
+  <div class="status">
+    <div class="status-item">
+      <span class="status-label">Status:</span>
+      <span class="status-value" id="status">Active</span>
+    </div>
+    <div class="status-item">
+      <span class="status-label">Monitored:</span>
+      <span class="status-value" id="cookie-count">Loading...</span>
+    </div>
+  </div>
+
+  <div class="recent-changes">
+    <h3>Top 5 Largest Cookies</h3>
+    <div id="top-cookies-list">
+      <div class="no-changes">Loading...</div>
+    </div>
+  </div>
+
+  <div class="recent-changes">
+    <h3>Recent Size Increases</h3>
+    <div id="recent-changes-list">
+      <div class="no-changes">No recent changes detected</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Open DevTools Console to see detailed logs
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
